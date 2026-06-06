@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<section class="section">
+  <div class="section-head">
+    <div>
+      <h2 class="h2">Account</h2>
+      <div class="muted">Hello, {{ user.name or user.email }}.</div>
+    </div>
+    <a class="link" href="{{ url_for('catalog') }}">Shop more →</a>
+  </div>
+
+  <div class="orders">
+    {% if not orders %}
+      <div class="empty">
+        <div class="empty-title">No orders yet</div>
+        <a class="btn" href="{{ url_for('catalog') }}">Start shopping</a>
+      </div>
+    {% else %}
+      <div class="table">
+        <div class="thead">
+          <div>Order</div>
+          <div>Status</div>
+          <div>Total</div>
+          <div>Placed</div>
+        </div>
+        <div class="tbody">
+          {% for o in orders %}
+            <div class="trow">
+              <a class="tlink" href="{{ url_for('order_success', order_id=o.id) }}">#{{ o.id }}</a>
+              <span class="chip small">{{ o.status }}</span>
+              <span>${{ '%.2f'|format(o.total|float) }}</span>
+              <span class="muted small">{{ o.created_at.strftime('%Y-%m-%d') }}</span>
+            </div>
+          {% endfor %}
+        </div>
+      </div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}
+

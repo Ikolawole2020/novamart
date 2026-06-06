@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<section class="section">
+  <div class="section-head">
+    <div>
+      <h2 class="h2">Checkout</h2>
+      <div class="muted">Enter your email and confirm your order.</div>
+    </div>
+  </div>
+
+  <div class="checkout-layout">
+    <div class="checkout-card">
+      <form method="post" class="form-grid">
+        <label class="field">
+          <span class="field-label">Email</span>
+          <input type="email" name="email" required placeholder="you@example.com" value="" />
+        </label>
+
+        <label class="field">
+          <span class="field-label">Name (optional)</span>
+          <input type="text" name="shipping_name" placeholder="Shipping name" />
+        </label>
+
+        <div class="muted small">Payment is simulated for this demo. Order will be saved to SQLite.</div>
+
+        <button class="btn" type="submit">Place order</button>
+      </form>
+    </div>
+
+    <aside class="summary" aria-label="Order summary">
+      <div class="summary-card">
+        <div class="summary-title">Order summary</div>
+        {% for row in lines %}
+          <div class="sum-item">
+            <div class="sum-item-name">{{ row.product.name }} <span class="muted">× {{ row.qty }}</span></div>
+            <div class="sum-item-price">${{ '%.2f'|format(row.line_total|float) }}</div>
+          </div>
+        {% endfor %}
+        <div class="divider"></div>
+        <div class="sum-row"><span class="muted">Subtotal</span><span>${{ '%.2f'|format(subtotal|float) }}</span></div>
+        <div class="sum-row"><span class="muted">Shipping</span><span>${{ '%.2f'|format(shipping|float) }}</span></div>
+        <div class="sum-row"><span class="muted">Tax</span><span>${{ '%.2f'|format(tax|float) }}</span></div>
+        <div class="sum-row total"><span>Total</span><span>${{ '%.2f'|format(total|float) }}</span></div>
+      </div>
+    </aside>
+  </div>
+</section>
+{% endblock %}
+

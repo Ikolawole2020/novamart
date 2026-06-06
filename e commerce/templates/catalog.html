@@ -1,0 +1,101 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<section class="section">
+  <div class="section-head">
+    <div>
+      <h2 class="h2">Shop</h2>
+      <div class="muted">Search, filter by category and price range.</div>
+    </div>
+  </div>
+
+  <div class="catalog-layout">
+    <aside class="filters" aria-label="Filters">
+      <form action="{{ url_for('catalog') }}" method="get" class="filter-form">
+        <label class="field">
+          <span class="field-label">Search</span>
+          <input name="q" value="{{ q }}" placeholder="e.g. Pro" />
+        </label>
+
+        <label class="field">
+          <span class="field-label">Category</span>
+          <select name="category">
+            <option value="" {% if not category %}selected{% endif %}>All</option>
+            {% for c in categories %}
+              <option value="{{ c }}" {% if category==c %}selected{% endif %}>{{ c }}</option>
+            {% endfor %}
+          </select>
+        </label>
+
+        <div class="two-cols">
+          <label class="field">
+            <span class="field-label">Min price</span>
+            <input name="min_price" inputmode="decimal" value="{{ min_price or '' }}" placeholder="25" />
+          </label>
+          <label class="field">
+            <span class="field-label">Max price</span>
+            <input name="max_price" inputmode="decimal" value="{{ max_price or '' }}" placeholder="250" />
+          </label>
+        </div>
+
+        <button type="submit" class="btn">Apply filters</button>
+        <a class="btn ghost" href="{{ url_for('catalog') }}">Reset</a>
+      </form>
+    </aside>
+
+    <section class="catalog-results">
+      <div class="results-head">
+        <div class="muted">Showing page {{ page }} of {{ pages }}</div>
+      </div>
+
+      <div class="grid">
+        {% for p in products %}
+          <article class="card product-card" style="--d: {{ loop.index0 * 50 }}ms">
+            <div class="card-media">
+              <div class="img-placeholder" data-img="{{ p.category }}"></div>
+              <div class="badge-row">
+                {% if p.compare_at_price %}
+                  <span class="badge sale">Sale</span>
+                {% endif %}
+                <span class="badge">{{ p.category }}</span>
+              </div>
+            </div>
+            <div class="card-body">
+              <h3 class="card-title"><a href="{{ url_for('product', slug=p.slug) }}">{{ p.name }}</a></h3>
+
+              <div class="rating" aria-label="Rating">
+                <span aria-hidden="true">★</span>
+                <span>{{ p.rating }}</span>
+              </div>
+              <div class="price">
+                <span class="money">${{ '%.2f'|format(p.price|float) }}</span>
+                {% if p.compare_at_price %}
+                  <span class="compare">${{ '%.2f'|format(p.compare_at_price|float) }}</span>
+                {% endif %}
+              </div>
+              <div class="card-actions">
+                <button class="btn small add-to-cart" data-product-id="{{ p.id }}" data-qty="1" type="button">🛒 Add</button>
+                <a class="btn small ghost" href="{{ url_for('product', slug=p.slug) }}">ℹ️</a>
+
+              </div>
+            </div>
+          </article>
+        {% endfor %}
+      </div>
+
+      <div class="pagination" role="navigation" aria-label="Pagination">
+        {% if page > 1 %}
+          <a class="page-link" href="{{ url_for('catalog', q=q, category=category, min_price=min_price, max_price=max_price, page=page-1) }}">← Prev</a>
+        {% endif %}
+
+        <div class="muted">{{ page }}/{{ pages }}</div>
+
+        {% if page < pages %}
+          <a class="page-link" href="{{ url_for('catalog', q=q, category=category, min_price=min_price, max_price=max_price, page=page+1) }}">Next →</a>
+        {% endif %}
+      </div>
+    </section>
+  </div>
+</section>
+{% endblock %}
+

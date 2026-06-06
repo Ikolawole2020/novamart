@@ -1,0 +1,51 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<section class="section">
+  <div class="product-page">
+    <div class="product-media">
+      <div class="product-img" data-img="{{ product.category }}" aria-hidden="true"></div>
+    </div>
+
+    <div class="product-info">
+      <div class="crumbs"><a href="{{ url_for('catalog') }}">Shop</a> / <span class="muted">{{ product.category }}</span></div>
+      <h1 class="h1 product-title">{{ product.name }}</h1>
+
+      <div class="rating big" aria-label="Rating">
+        <span aria-hidden="true">★</span>
+        <span>{{ product.rating }}</span>
+      </div>
+
+      <div class="price big">
+        <span class="money">${{ '%.2f'|format(product.price|float) }}</span>
+        {% if product.compare_at_price %}
+          <span class="compare">${{ '%.2f'|format(product.compare_at_price|float) }}</span>
+        {% endif %}
+      </div>
+
+      <p class="muted">{{ product.description }}</p>
+
+      <div class="kv">
+        <div class="kv-row"><span class="muted">Category</span><span>{{ product.category }}</span></div>
+        <div class="kv-row"><span class="muted">Stock</span><span>{{ product.stock }}</span></div>
+      </div>
+
+      <div class="addbar">
+        <div class="qty">
+          <button type="button" class="iconbtn" id="qty-minus" aria-label="Decrease quantity">−</button>
+          <input type="number" id="qty-input" value="1" min="1" max="99" inputmode="numeric" aria-label="Quantity" />
+          <button type="button" class="iconbtn" id="qty-plus" aria-label="Increase quantity">+</button>
+        </div>
+        <button class="btn add-to-cart" data-product-id="{{ product.id }}" type="button">Add to cart</button>
+      </div>
+
+      <div class="trust">
+        <div class="trust-item">✓ Secure checkout</div>
+        <div class="trust-item">✓ Fast delivery</div>
+        <div class="trust-item">✓ Easy returns</div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}
+

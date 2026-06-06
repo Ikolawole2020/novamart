@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<section class="section">
+  <div class="success">
+    <div class="success-icon" aria-hidden="true">✓</div>
+    <h2 class="h2">Order confirmed</h2>
+    <div class="muted">Order #{{ order.id }} is now {{ order.status }}.</div>
+
+    <div class="success-grid">
+      <div class="success-card">
+        <div class="muted small">Total</div>
+        <div class="big-money">${{ '%.2f'|format(order.total|float) }}</div>
+      </div>
+      <div class="success-card">
+        <div class="muted small">Email</div>
+        <div class="mono">{{ order.email }}</div>
+      </div>
+    </div>
+
+    <div class="success-actions">
+      <a class="btn" href="{{ url_for('account') }}">View account</a>
+      <a class="btn ghost" href="{{ url_for('catalog') }}">Continue shopping</a>
+    </div>
+  </div>
+</section>
+{% endblock %}
+

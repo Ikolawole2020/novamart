@@ -1,0 +1,125 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<section class="hero animate-fade-slide">
+  <div class="hero-grid">
+    <div>
+      <div class="chip">🛍️ NovaMart</div>
+      <h1 class="h1">⭐ New picks. 🚀 Fast checkout.</h1>
+      <p class="lead">🛒 Build your cart in seconds. 🔔 Track your orders. ✅ Checkout with confidence.</p>
+
+      <div class="hero-actions">
+        <a class="btn" href="{{ url_for('catalog') }}">🛒 Shop</a>
+        <a class="btn ghost" href="{{ url_for('catalog') }}?category=Gaming">🎮 Gaming</a>
+      </div>
+
+      <div class="hero-stats">
+        <div class="stat">
+          <div class="stat-num">⚡</div>
+          <div class="muted small">Quick search</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">🛡️</div>
+          <div class="muted small">Account security</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">📦</div>
+          <div class="muted small">Order history</div>
+        </div>
+      </div>
+    </div>
+
+
+    <div class="hero-card" aria-hidden="true">
+      <div class="glow"></div>
+      <div class="hero-card-inner">
+        <div class="mini-title">Featured drops</div>
+        <div class="mini-list">
+          {% for p in featured %}
+            <a class="mini-item" href="{{ url_for('product', slug=p.slug) }}">
+              <span class="mini-dot"></span>
+              <span class="mini-name">{{ p.name }}</span>
+              <span class="mini-price">${{ '%.2f'|format(p.price|float) }}</span>
+            </a>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="section-head">
+    <div>
+      <h2 class="h2">🚚 Fast help</h2>
+      <div class="muted">💬 Support when you need it.</div>
+    </div>
+  </div>
+
+  <div class="grid grid-3">
+    <article class="card feature-card">
+      <div class="feature-ico">🕒</div>
+      <h3 class="card-title">Quick answers</h3>
+      <div class="muted">We respond fast.</div>
+    </article>
+    <article class="card feature-card">
+      <div class="feature-ico">📦</div>
+      <h3 class="card-title">Order updates</h3>
+      <div class="muted">Status in your account.</div>
+    </article>
+    <article class="card feature-card">
+      <div class="feature-ico">↩️</div>
+      <h3 class="card-title">Easy returns</h3>
+      <div class="muted">Simple process.</div>
+    </article>
+  </div>
+</section>
+
+<section class="section">
+  <div class="section-head">
+    <div>
+      <h2 class="h2">✨ Featured picks</h2>
+      <div class="muted">🛍️ Top picks for you.</div>
+    </div>
+    <a class="link" href="{{ url_for('catalog') }}">👉 Browse</a>
+  </div>
+
+
+  <div class="grid">
+    {% for p in featured %}
+      <article class="card product-card animate-pop" style="--d: {{ loop.index0 * 60 }}ms">
+        <div class="card-media">
+          <div class="img-placeholder" data-img="{{ p.category }}"></div>
+          <div class="badge-row">
+            {% if p.compare_at_price %}
+              <span class="badge sale">Sale</span>
+            {% endif %}
+            <span class="badge">{{ p.category }}</span>
+          </div>
+        </div>
+        <div class="card-body">
+          <h3 class="card-title"><a href="{{ url_for('product', slug=p.slug) }}">{{ p.name }}</a></h3>
+          <div class="rating" aria-label="Rating">
+            <span aria-hidden="true">★</span>
+            <span>{{ p.rating }}</span>
+          </div>
+
+          <div class="price">
+            <span class="money">${{ '%.2f'|format(p.price|float) }}</span>
+            {% if p.compare_at_price %}
+              <span class="compare">${{ '%.2f'|format(p.compare_at_price|float) }}</span>
+            {% endif %}
+          </div>
+
+          <div class="card-actions">
+            <button class="btn small add-to-cart" data-product-id="{{ p.id }}" data-qty="1" type="button">🛒 Add</button>
+            <a class="btn small ghost" href="{{ url_for('product', slug=p.slug) }}">ℹ️</a>
+          </div>
+
+        </div>
+      </article>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}
+
